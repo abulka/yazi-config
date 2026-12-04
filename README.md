@@ -109,6 +109,48 @@ Notes:
 - `keymap.toml` already carries Windows bindings (Explorer reveal, `start`,
   `pwsh`); macOS keys are unaffected thanks to the per-OS `for` filter.
 
+## Windows: fonts, icons, colours
+
+The one step that differs from macOS. Yazi always emits Nerd Font glyphs; with
+no patched font installed, Windows Terminal falls back per-glyph to Segoe UI
+Symbol, so the icons look wrong. It is never a Yazi or flavour problem.
+
+```powershell
+winget install DEVCOM.JetBrainsMonoNerdFont   # approve the UAC prompt
+winget install hpjansson.Chafa                # image previews (WT has no protocol)
+```
+
+If the font package hangs on UAC, download `JetBrainsMono.zip` from
+<https://github.com/ryanoasis/nerd-fonts/releases>, copy the
+`JetBrainsMonoNerdFontMono-*.ttf` files into
+`%LOCALAPPDATA%\Microsoft\Windows\Fonts`, and register each one under
+`HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts`.
+
+Windows Terminal `settings.json`, in `profiles.defaults`:
+
+```json
+"font": { "face": "JetBrainsMono Nerd Font Mono", "size": 12 },
+"colorScheme": "Catppuccin Mocha"
+```
+
+Also add a `Catppuccin Mocha` entry to `schemes` - the default Campbell scheme
+makes Yazi look washed out. Use the **Mono** variant: single-width icons keep
+columns aligned.
+
+Quit *every* Windows Terminal window and reopen; it caches the font list.
+
+Check what Windows actually sees (GDI+ shows the legacy alias, Terminal uses the
+typographic name):
+
+```powershell
+(New-Object System.Drawing.Text.InstalledFontCollection).Families |
+    Where-Object Name -match JetBrains
+# JetBrainsMono NFM ...   <-- alias only; the face value is "JetBrainsMono Nerd Font Mono"
+```
+
+`Symbols Nerd Font` is a fallback only (it has no text glyphs): use it if a few
+icons are still boxes, never as the terminal font.
+
 ## Keybindings
 
 Custom (from `keymap.toml`):
