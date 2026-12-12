@@ -1,4 +1,10 @@
 [opener]
+# Local (Omarchy): "edit" = vanilla Vim in this terminal, instead of
+# following $EDITOR (Omarchy's Plain GUI editor). Kept from the previous
+# local yazi.toml; the text/* rule below uses "edit" first.
+edit = [
+	{ run = 'vim %s', block = true, desc = "Vim", for = "unix" },
+]
 vscode = [
 	{ run = "code %s", orphan = true, desc = "Open in VS Code" },
 ]
