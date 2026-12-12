@@ -10,6 +10,7 @@ Repository: <https://github.com/abulka/yazi-config>
 - `keymap.toml` — custom keybindings (macOS + Windows, filtered per-OS with `for`)
 - `yazi.toml` — openers / open rules
 - `plugins/save-tabs.yazi/` — "save tabs" plugin (persist open tabs across sessions)
+- `plugins/copy-contents.yazi/` — "copy contents" plugin (`U`: clipboard + toast)
 - `README.md` — this file
 - `tabs.txt` is **gitignored** — it's machine-specific runtime state
 
@@ -160,7 +161,7 @@ Custom (from `keymap.toml`):
 | `e`      | Open hovered file in VS Code                       |
 | `b`      | Reveal hovered file in Explorer (Windows) / Finder (macOS) |
 | `u`      | Copy hovered file's path                           |
-| `U`      | Copy hovered file's contents to clipboard (`pbcopy` on macOS; `wl-copy`/`xclip`/`xsel` on Linux; `clip` on Windows) |
+| `U`      | Copy hovered file's contents to clipboard, with a confirmation toast (see plugin below) |
 | `C`      | Zip selection into `archive.zip` (blocking)        |
 | `i`      | Save tabs (see plugin below)                       |
 | `<C-p>`  | Open hovered with default app (Windows) / Quick Look of selection (macOS) |
@@ -237,6 +238,16 @@ Yazi refuses to start.
 
 The plugin keeps the *most recent* tabs: it writes the last `max_tabs` entries
 of `cx.tabs`, so the oldest are the ones dropped.
+
+## Contents-copy plugin (`copy-contents`)
+
+- Press **`U`** to copy the hovered file's contents to the system clipboard,
+  with a confirmation toast showing the file name and size.
+- Uses yazi's native clipboard API (`ya.clipboard`) — no external tools needed:
+  the same pasteboard as `pbcopy` on macOS, X11/Wayland handled automatically
+  on Linux, native clipboard on Windows.
+- Directories get a warning toast (nothing to copy); read failures report the
+  error; an empty directory just says there's no file under the cursor.
 
 ## Tips
 
