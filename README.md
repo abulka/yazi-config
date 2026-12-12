@@ -160,6 +160,7 @@ Custom (from `keymap.toml`):
 | `e`      | Open hovered file in VS Code                       |
 | `b`      | Reveal hovered file in Explorer (Windows) / Finder (macOS) |
 | `u`      | Copy hovered file's path                           |
+| `U`      | Copy hovered file's contents to clipboard (`pbcopy` on macOS; `wl-copy`/`xclip`/`xsel` on Linux; `clip` on Windows) |
 | `C`      | Zip selection into `archive.zip` (blocking)        |
 | `i`      | Save tabs (see plugin below)                       |
 | `<C-p>`  | Open hovered with default app (Windows) / Quick Look of selection (macOS) |
